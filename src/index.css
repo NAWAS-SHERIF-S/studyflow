@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+/* Force dark mode based on .dark class on root */
+@variant dark (&:where(.dark, .dark *));
+
+
+:root {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+}
+
+body {
+  @apply min-h-screen transition-colors duration-200;
+  /* Real/Nature Background - Desk with View */
+  background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* Noise Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  /* Reduced noise for cleaner look */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Dark mode overlay - Cooler/Moody Tint */
+.dark body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 10, 15, 0.6);
+  /* Deep Blue/Black */
+  z-index: -1;
+  backdrop-filter: blur(2px);
+  /* Slight blur to background for depth */
+}
+
+/* Light mode overlay - Clean/Bright Tint */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.1);
+  /* Very light tint to let image shine */
+  z-index: -1;
+  backdrop-filter: blur(1px);
+}
+
+/* Glassmorphism 3.0 - Crystal Clear */
+.glass {
+  @apply bg-white/40 dark:bg-black/40 backdrop-blur-xl border border-white/30 dark:border-white/10 shadow-lg ring-1 ring-white/20 dark:ring-white/5;
+}
+
+.glass-card {
+  @apply bg-white/40 dark:bg-stone-900/60 backdrop-blur-3xl border border-white/30 dark:border-white/10 shadow-2xl rounded-3xl ring-1 ring-white/20 dark:ring-white/5;
+}
+
+.glass-input {
+  @apply bg-white/30 dark:bg-black/30 backdrop-blur-lg border border-white/40 dark:border-white/10 focus:bg-white/50 dark:focus:bg-black/50 shadow-inner rounded-2xl transition-all duration-300 placeholder:text-stone-500 dark:placeholder:text-stone-500 text-stone-900 dark:text-stone-100 outline-none focus:ring-2 focus:ring-white/50;
+}
+
+.glass-button {
+  @apply bg-stone-900/80 dark:bg-white/90 text-white dark:text-stone-900 backdrop-blur-md shadow-lg hover:bg-stone-800 dark:hover:bg-white hover:scale-[1.02] active:scale-95 transition-all duration-300 rounded-2xl border border-white/20;
+}
